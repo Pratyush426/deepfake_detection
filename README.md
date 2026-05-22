@@ -58,7 +58,7 @@ graph TD
 
     %% Fusion Pipeline
     subgraph CMGAN_Fusion ["CM-GAN Gated Fusion Module"]
-        V_feats & A_feats -->|Concatenate (B, 2T, 256)| TE["Transformer Encoder (1 Layer, 4 Heads)"]
+        V_feats & A_feats -->|"Concatenate (B, 2T, 256)"| TE["Transformer Encoder (1 Layer, 4 Heads)"]
         TE -->|Split| V_enc["Visual Encoded (B, T, 256)"]
         TE -->|Split| A_enc["Audio Encoded (B, T, 256)"]
         
@@ -72,13 +72,13 @@ graph TD
         V_mean & A_mean & CA_mean -->|Concatenate| F_in["Fusion Input (B, 768)"]
         F_in -->|Linear + Sigmoid| Gate["Gated Weight (B, 256)"]
         
-        Gate & V_mean & A_mean -->|Gate * V + (1-Gate) * A| GF["Gated Fusion Feature (B, 256)"]
-        GF & Sync -->|GF + 0.1 * Sync| Combined["Final Feature Vector (B, 256)"]
+        Gate & V_mean & A_mean -->|"Gate * V + (1-Gate) * A"| GF["Gated Fusion Feature (B, 256)"]
+        GF & Sync -->|"GF + 0.1 * Sync"| Combined["Final Feature Vector (B, 256)"]
     end
 
     %% Classification
     subgraph Output_Classifier ["MLP Classifier & Output"]
-        Combined -->|Linear + ReLU + Dropout| MLP["Multi-Layer Perceptron"]
+        Combined -->|"Linear + ReLU + Dropout"| MLP["Multi-Layer Perceptron"]
         MLP -->|Sigmoid| Pred["Deepfake Probability (REAL / FAKE)"]
     end
 
